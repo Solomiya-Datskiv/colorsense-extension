@@ -1,11 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "ColorSense (prototype)",
-  "version": "0.2",
-  "description": "Hover to see colour codes.",
-  "permissions": ["storage"],
-  "action": { "default_popup": "popup.html" },
-  "content_scripts": [
-    { "matches": ["<all_urls>"], "js": ["content.js"] }
-  ]
+  "name": "ColorSense",
+  "version": "0.3",
+  "description": "Open an image and read its colours.",
+  "action": { "default_popup": "popup.html" }
 }

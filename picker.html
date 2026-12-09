@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ColorSense picker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <img src="images/colorsense-logo.png" alt="" class="logo-img">
+  <p class="brand">ColorSense</p>
+</header>
+
+<main class="layout">
+  <section aria-labelledby="img-h">
+    <h1 id="img-h">Your image</h1>
+    <input class="sr" type="file" id="file" accept="image/*">
+    <label class="drop" id="drop" for="file">
+      <strong>Choose an image</strong>
+      <span>or drag it here, or paste it with Ctrl+V</span>
+    </label>
+    <div class="stage" id="stage" hidden>
+      <div class="frame">
+        <canvas id="canvas" tabindex="0"
+          aria-label="Your image. Move the mouse or use the arrow keys to read the colour at a point. Press Enter to pin it."></canvas>
+        <div class="marker" id="marker" hidden></div>
+      </div>
+    </div>
+    <p class="hint">Arrow keys move the point by 1 pixel, or 10 with Shift. Enter pins a colour.</p>
+  </section>
+
+  <aside aria-labelledby="col-h">
+    <h2 id="col-h" style="margin-top:0">Colour under the point</h2>
+    <div class="card">
+      <div class="swatch" id="swatch"></div>
+      <div>
+        <p class="name" id="name">No colour yet</p>
+        <p class="code" id="hex">–</p>
+        <p class="code" id="rgb">–</p>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" id="copyHex">Copy HEX</button>
+      <button class="btn primary" id="pin">Pin colour</button>
+    </div>
+    <h2>Pinned colours</h2>
+    <ul class="pins" id="pins"></ul>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="note">This is general information, not medical advice. If your symptoms are severe, sudden, or don't improve, talk to a healthcare professional.</p>
+  </aside>
+</main>
+
+<script src="colours.js"></script>
+<script src="picker.js"></script>
+</body>
+</html>
